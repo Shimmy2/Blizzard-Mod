@@ -1,3 +1,3 @@
 Blizzard is a 5th level water that replaces Remove Obstacle.
 
-Causes a huge blizzard that damages and slows a wide range of enemies. The slow is permanent and cannot be dispelled.
+Causes a huge blizzard that damages and slows a wide range of enemies.
