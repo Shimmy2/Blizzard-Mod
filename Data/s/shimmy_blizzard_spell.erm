@@ -21,7 +21,14 @@ ZVSE2
     !!VRi^shimmy_blizzard_spell_speed_decreasing_%i^:S(blizzardSpeedDecreasing[i]);
 
     !!VR(textType:y):Si +(SPELL_TEXT_DESCR);
-    !!SN:T^shimmy.spell.%(SHIMMY_SPELL_BLIZZARD).description.%i^/?(description:z) H^spell^/(SHIMMY_SPELL_BLIZZARD)/(textType)/(description:z); [set new description]
+    !!SN:T^shimmy.spell.%(SHIMMY_SPELL_BLIZZARD).description.%i^/?(description:z);
+    ** Power spells mod active: use its text (spell power formula)
+    !!VR(powerKey:z):S^power_spells.%(SHIMMY_SPELL_BLIZZARD).%i^;
+    !!SN:T(powerKey)/?(powerText:z);
+    !!if&(powerText)<>(powerKey);
+      !!VR(description):S(powerText);
+    !!en;
+    !!SN:H^spell^/(SHIMMY_SPELL_BLIZZARD)/(textType)/(description:z); [set new description]
   !!en;
 
   !!SS(SHIMMY_SPELL_BLIZZARD):P20 L5; S(SPELL_SCHOOL_WATER); [set same as inferno flags to cast as area spell]
